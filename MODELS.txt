@@ -1,0 +1,26 @@
+﻿ONRIFE-GO 1.0 源码说明
+=====================
+
+仓库里不包含以下二进制资源（体积过大 / 版权原因），运行前需要自行补齐：
+
+1) 超分模型（waifu2x cunet，需 4 套）
+   放到 app/assets/models/waifu2x/
+   - noise0_scale2.0x_model.param / .bin
+   - noise1_scale2.0x_model.param / .bin
+   - noise2_scale2.0x_model.param / .bin
+   - noise3_scale2.0x_model.param / .bin
+   来源：waifu2x-ncnn-vulkan 的 models-cunet
+
+2) 补帧模型（RIFE）
+   默认模型放到 app/assets/rife/         : flownet.param / flownet.bin        (v4.6)
+   轻量模型放到 app/assets/rife_v4/       : flownet.param / flownet.bin        (v4)
+   动画模型放到 app/assets/rife_anime/    : flownet/contextnet/fusionnet 的 .param 与 .bin
+   来源：rife-ncnn-vulkan 的 rife-v4.6 / rife-v4 / rife-anime
+
+3) 原生库
+   app/jniLibs/arm64-v8a/libonrife_sr.so 需要自行编译（见 app/jni/ 与 README 的编译说明），
+   并附带 NDK 的 libc++_shared.so。
+
+4) 启动图标 assets/nana.jpg 与 res/drawable 的背景图请按需替换。
+
+构建：在 Windows 上用 Android SDK build-tools + NDK 执行 build-apk.ps1。

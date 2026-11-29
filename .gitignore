@@ -1,0 +1,23 @@
+﻿# build outputs
+out/
+dist/
+build/
+*.apk
+*.zip
+
+# native libs (build them yourself, see MODELS.txt)
+app/jniLibs/
+app/libs/
+
+# models (large binaries)
+app/assets/models/
+app/assets/rife/
+app/assets/rife_v4/
+app/assets/rife_anime/
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+Thumbs.db
+.DS_Store
